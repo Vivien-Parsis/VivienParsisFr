@@ -282,8 +282,7 @@ const locations = {
             "/images/city/carcassonne/carcassonne_4.jpg",
             "/images/city/carcassonne/carcassonne_5.jpg",
             "/images/city/carcassonne/carcassonne_6.jpg",
-            "/images/city/carcassonne/carcassonne_7.jpg",
-            "/images/city/carcassonne/carcassonne_8.jpg"
+            "/images/city/carcassonne/carcassonne_7.jpg"
         ]
     },
     "Narbonne": {
@@ -639,18 +638,18 @@ const locations = {
         icons: "/images/icon/cable-car-cabin-cable-car-svgrepo-com.png",
         coord: [48.7687, 2.4649],
         photos: [
-            "/images/city/cable/cable_1.jpg",
-            "/images/city/cable/cable_2.jpg",
-            "/images/city/cable/cable_3.jpg",
-            "/images/city/cable/cable_4.jpg",
-            "/images/city/cable/cable_5.jpg",
-            "/images/city/cable/cable_6.jpg",
-            "/images/city/cable/cable_7.jpg",
-            "/images/city/cable/cable_8.jpg",
-            "/images/city/cable/cable_9.jpg",
-            "/images/city/cable/cable_10.jpg",
-            "/images/city/cable/cable_11.jpg",
-            "/images/city/cable/cable_12.jpg",
+            "/images/city/cable1/cable_1.jpg",
+            "/images/city/cable1/cable_2.jpg",
+            "/images/city/cable1/cable_3.jpg",
+            "/images/city/cable1/cable_4.jpg",
+            "/images/city/cable1/cable_5.jpg",
+            "/images/city/cable1/cable_6.jpg",
+            "/images/city/cable1/cable_7.jpg",
+            "/images/city/cable1/cable_8.jpg",
+            "/images/city/cable1/cable_9.jpg",
+            "/images/city/cable1/cable_10.jpg",
+            "/images/city/cable1/cable_11.jpg",
+            "/images/city/cable1/cable_12.jpg",
         ]
     },
     "Nevers": {
