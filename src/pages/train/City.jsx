@@ -4,6 +4,12 @@ import { Carousel } from "antd";
 import styles from "../../assets/css/train/city.module.css";
 
 const PARTICLE_COUNT = 45;
+const MEDIA_BASE_URL = (
+	import.meta.env.VITE_MEDIA_URL || "https://media.vivienp.fr"
+).replace(/\/$/, "");
+
+const getPhotoSrc = (photoUrl) =>
+	photoUrl.startsWith("http") ? photoUrl : `${MEDIA_BASE_URL}${photoUrl}`;
 
 const createParticle = (width, height) => ({
 	x: Math.random() * width,
@@ -125,7 +131,7 @@ const City = () => {
 							<div key={photoUrl} className={styles.slideWrapper}>
 								<div className={styles.contentStyle}>
 									<img
-										src={photoUrl}
+										src={getPhotoSrc(photoUrl)}
 										alt={`${city} - vue ${index + 1}`}
 										loading="lazy"
 									/>

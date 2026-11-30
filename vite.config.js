@@ -19,5 +19,10 @@ export default defineConfig({
     preview: {
         port: 80
     },
+    define: {
+        "import.meta.env.VITE_MEDIA_URL": JSON.stringify(
+            process.env.VITE_MEDIA_URL || "https://media.vivienp.fr"
+        )
+    },
     base: '/'
 });
