@@ -3,14 +3,36 @@ section {
   height: 100vh;
 }
 .section1 {
-  background-image: url("../images/coding-924920_1920.jpg");
-  background-size: cover;
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   align-content: center;
 }
+.section1::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background-image: url("../images/coding-924920_1920.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px);
+  z-index: 0;
+}
+.bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
 .section1 div {
+  position: relative;
+  z-index: 2;
   width: 100vw;
   backdrop-filter: blur(10px);
   background-color: var(--blur-green-background);

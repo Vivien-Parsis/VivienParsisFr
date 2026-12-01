@@ -120,8 +120,6 @@ const MapTrain = () => {
 						<br />
 						distance : {trajet.distance} km
 						<br />
-						mois : {datesLabel}
-						<br />
 						type : {trajet.type}
 					</Popup>
 				</Polyline>
