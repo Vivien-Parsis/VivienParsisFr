@@ -3,8 +3,13 @@ name: Node.js CI
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/**'
+      - '*.md'
+      - '.gitignore'
+      - 'LICENSE'
 
 jobs:
   build:
