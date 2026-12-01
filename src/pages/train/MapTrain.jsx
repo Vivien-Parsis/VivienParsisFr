@@ -13,6 +13,42 @@ import { center, locations, trajets } from "./utils/";
 import RailIcon from "../../assets/images/train/rail-road-svgrepo-com.svg?react";
 import { Link } from "react-router";
 
+const MONTH_ORDER = {
+	janvier: 0,
+	fevrier: 1,
+	mars: 2,
+	avril: 3,
+	mai: 4,
+	juin: 5,
+	juillet: 6,
+	aout: 7,
+	septembre: 8,
+	octobre: 9,
+	novembre: 10,
+	decembre: 11
+};
+
+const normalizeMonth = (monthName) =>
+	monthName
+		.normalize("NFD")
+		.replaceAll(/[\u0300-\u036f]/g, "")
+		.toLowerCase();
+
+const getTrajetEntries = (trajetDates = {}) => {
+	const entries = [];
+	for (const [year, months] of Object.entries(trajetDates)) {
+		for (const [monthName, count] of Object.entries(months)) {
+			entries.push({ year: Number(year), monthName, count });
+		}
+	}
+	return entries.sort(
+		(a, b) =>
+			a.year - b.year ||
+			(MONTH_ORDER[normalizeMonth(a.monthName)] ?? 12) -
+				(MONTH_ORDER[normalizeMonth(b.monthName)] ?? 12)
+	);
+};
+
 const MapTrain = () => {
 	const forMarker = (locations) => {
 		let content = [];
@@ -52,58 +88,86 @@ const MapTrain = () => {
 	};
 
 	const forLine = (trajets) => {
-		let content = [];
 		if (!trajets) {
-			return;
+			return [];
 		}
-		for (let key of Object.keys(trajets)) {
+		return Object.entries(trajets).map(([key, trajet]) => {
 			let lineColor = "black";
-			if (trajets[key].type == "train") {
+			if (trajet.type === "train") {
 				lineColor = "orange";
-			}
-			if (trajets[key].type == "voiture") {
+			} else if (trajet.type === "voiture") {
 				lineColor = "gray";
 			}
-			content.push(
+			const dateEntries = getTrajetEntries(trajet.trajets);
+			const datesLabel = dateEntries
+				.map(({ monthName, year, count }) =>
+					count > 1
+						? `${monthName} ${year} (×${count})`
+						: `${monthName} ${year}`
+				)
+				.join(", ");
+
+			return (
 				<Polyline
-					positions={trajets[key].coords}
+					positions={trajet.coords}
 					pathOptions={{
 						color: lineColor
 					}}
 					key={key}
 				>
 					<Popup>
-						{key.replace("-", " ").replace("2", "")}
+						{key.replace("-", " ")}
 						<br />
-						distance : {trajets[key].distance} km
+						distance : {trajet.distance} km
 						<br />
-						mois : {trajets[key].mois}
+						mois : {datesLabel}
 						<br />
-						type : {trajets[key].type}
+						type : {trajet.type}
 					</Popup>
 				</Polyline>
 			);
-		}
-		return content;
+		});
 	};
 
 	const getDistanceTrain = (trajets) => {
-		const content = [];
-		let month = {};
+		const monthTotals = new Map();
 		let total = 0;
-		for (let key of Object.keys(trajets)) {
-			if (trajets[key].type == "voiture") {
+
+		for (const trajet of Object.values(trajets)) {
+			if (trajet.type === "voiture") {
 				continue;
 			}
-			if (!month[trajets[key].mois]) {
-				month[trajets[key].mois] = 0;
+			for (const { year, monthName, count } of getTrajetEntries(
+				trajet.trajets
+			)) {
+				const normalizedMonth = normalizeMonth(monthName);
+				const monthKey = `${year}-${String(
+					MONTH_ORDER[normalizedMonth] ?? 99
+				).padStart(2, "0")}`;
+				const existing = monthTotals.get(monthKey);
+				const distance = trajet.distance * count;
+
+				if (existing) {
+					existing.distance += distance;
+				} else {
+					monthTotals.set(monthKey, {
+						label: `${monthName} ${year}`,
+						distance
+					});
+				}
+				total += distance;
 			}
-			month[trajets[key].mois] +=
-				trajets[key].distance * trajets[key].number;
-			total += trajets[key].distance * trajets[key].number;
 		}
-		content.push(
-			<li key="total" className={`${styles.statCard} ${styles.totalCard}`}>
+
+		const sortedMonths = Array.from(monthTotals.entries()).sort(
+			([a], [b]) => a.localeCompare(b)
+		);
+
+		return [
+			<li
+				key="total"
+				className={`${styles.statCard} ${styles.totalCard}`}
+			>
 				<RailIcon className={styles.statIcon} />
 				<div className={styles.statText}>
 					<span className={styles.statLabel}>Distance totale</span>
@@ -111,22 +175,19 @@ const MapTrain = () => {
 						{total.toLocaleString("fr-FR")} km
 					</strong>
 				</div>
-			</li>
-		);
-		for (let key of Object.keys(month)) {
-			content.push(
-				<li key={key} className={styles.statCard}>
+			</li>,
+			...sortedMonths.map(([monthKey, { label, distance }]) => (
+				<li key={monthKey} className={styles.statCard}>
 					<RailIcon className={styles.statIcon} />
 					<div className={styles.statText}>
-						<span className={styles.statLabel}>{key}</span>
+						<span className={styles.statLabel}>{label}</span>
 						<strong className={styles.statValue}>
-							{month[key].toLocaleString("fr-FR")} km
+							{distance.toLocaleString("fr-FR")} km
 						</strong>
 					</div>
 				</li>
-			);
-		}
-		return content;
+			))
+		];
 	};
 	return (
 		<div className={styles.mapTrain}>
