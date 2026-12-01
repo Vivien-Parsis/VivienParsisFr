@@ -3,6 +3,13 @@ name: Deploy Front to VPS
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/**'
+      - '*.md'
+      - '.gitignore'
+      - 'LICENSE'
 
 jobs:
   deploy:
