@@ -68,18 +68,21 @@ const MapTrain = () => {
 					key={key}
 				>
 					<Popup className={styles.popupLoc}>
-						<h2>{key}</h2>
-						{locations[key].photos.length > 0 ? (
-							<Link
-								to="/train/city"
-								state={{
-									photos: locations[key].photos,
-									city: key
-								}}
-							>
-								Voir des photos
-							</Link>
-						) : ""}
+						<div className={styles.popupBody}>
+							<h2 className={styles.popupTitle}>{key}</h2>
+							{locations[key].photos.length > 0 && (
+								<Link
+									to="/train/city"
+									className={styles.popupLink}
+									state={{
+										photos: locations[key].photos,
+										city: key
+									}}
+								>
+									Voir les photos ({locations[key].photos.length})
+								</Link>
+							)}
+						</div>
 					</Popup>
 				</Marker>
 			);
