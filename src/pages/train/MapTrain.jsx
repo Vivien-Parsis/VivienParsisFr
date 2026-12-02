@@ -196,8 +196,8 @@ const MapTrain = () => {
 				zoomControl={false}
 			>
 				<TileLayer
-					attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-					url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+					attribution='ESRI - World Imagery'
+					url="http://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
 				/>
 				<ZoomControl position="bottomleft" />
 				{forMarker(locations)}
