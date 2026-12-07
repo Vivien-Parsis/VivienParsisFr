@@ -1,28 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#000000" />
-		<link rel="icon" href="/handimap.ico" />
-		<meta
-			name="description"
-			content="Web site created using create-react-app"
-		/>
-		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-     	integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-     	crossorigin="anonymous"/>
-	  	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-		integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-		crossorigin="anonymous"></script>
-		<title>Vivien PARSIS</title>
-	</head>
-	
-	<body>
-		<noscript>
-			You need to enable JavaScript to run this app.
-		</noscript>
-		<div id="root"></div>
-		<script type="module" src="/src/index.jsx"></script>
-    </body>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Indexation & URL Canonique -->
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://vivienp.fr/" />
+
+    <!-- SEO Principal -->
+    <title>Vivien Parsis | Développeur Web — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio de Vivien Parsis, développeur web. Découvrez mes projets, mes compétences en développement d'applications, intégration cartographique et solutions sur mesure."
+    />
+    <meta name="author" content="Vivien Parsis" />
+
+    <!-- Open Graph (LinkedIn, Facebook, Discord, Slack) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vivienp.fr/" />
+    <meta property="og:title" content="Vivien Parsis | Développeur Web — Portfolio" />
+    <meta
+      property="og:description"
+      content="Découvrez les projets, réalisations et compétences techniques de Vivien Parsis."
+    />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://vivienp.fr/" />
+    <meta name="twitter:title" content="Vivien Parsis | Développeur Web — Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Découvrez les projets, réalisations et compétences techniques de Vivien Parsis."
+    />
+
+    <!-- Données structurées (Schema.org / JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Vivien Parsis",
+      "jobTitle": "Développeur Web",
+      "url": "https://vivienp.fr/",
+      "sameAs": [
+        "https://github.com/Vivien-Parsis",
+        "https://www.linkedin.com/in/vivien-parsis-9618361b2/"
+      ]
+    }
+    </script>
+
+    <!-- Leaflet Assets (defer pour optimiser le rendu initial) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin="anonymous"
+      defer
+    ></script>
+  </head>
+
+  <body>
+    <noscript>
+      Vous devez activer JavaScript pour afficher cette application.
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/index.jsx"></script>
+  </body>
 </html>
