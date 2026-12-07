@@ -10,6 +10,12 @@ const trajets = {
         trajets: {
             2024: {
                 Janvier: 1
+            },
+            2025: {
+                Décembre: 2
+            },
+            2026: {
+                Novembre: 2
             }
         }
     },
