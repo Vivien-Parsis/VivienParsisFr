@@ -45,7 +45,7 @@ const getTrajetEntries = (trajetDates = {}) => {
 		(a, b) =>
 			a.year - b.year ||
 			(MONTH_ORDER[normalizeMonth(a.monthName)] ?? 12) -
-				(MONTH_ORDER[normalizeMonth(b.monthName)] ?? 12)
+			(MONTH_ORDER[normalizeMonth(b.monthName)] ?? 12)
 	);
 };
 

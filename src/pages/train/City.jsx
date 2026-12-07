@@ -30,7 +30,7 @@ const City = () => {
 
 	useEffect(() => {
 		if (!photos.length || !city) {
-			Promise.resolve(navigate("/train")).catch(() => {});
+			Promise.resolve(navigate("/train")).catch(() => { });
 		}
 	}, [photos.length, city, navigate]);
 

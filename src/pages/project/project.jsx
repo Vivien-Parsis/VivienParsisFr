@@ -107,6 +107,35 @@ const Project = () => {
 				<h1 className={styles.pageTitle}>Mes projets</h1>
 				<div className={styles.projectList}>
 					<div className={styles.project}>
+						<h2>SlayZombie</h2>
+						<p>
+							FPS rétro post-apocalyptique en 3D / sprites 2D
+							inspiré des classiques Doom (1 & 2). Le jeu est
+							jouable directement dans le navigateur ou via une
+							application de bureau Windows (Electron).
+						</p>
+						<p className={styles.techLabel}>Techno</p>
+						<ul className={styles.techList}>
+							<li>Node.js</li>
+							<li>React</li>
+							<li>Vite</li>
+						</ul>
+						<div className={styles.links}>
+							<Link
+								to="https://slayzombie.vivienp.fr/"
+								target="_blank"
+							>
+								{">"} Voir le projet
+							</Link>
+							<Link
+								to="https://github.com/Vivien-Parsis/SlayZombie"
+								target="_blank"
+							>
+								{">"} Voir le code source
+							</Link>
+						</div>
+					</div>
+					<div className={styles.project}>
 						<h2>Handi'Map</h2>
 						<p>
 							Une application web avec comme but de proposer une
@@ -142,35 +171,7 @@ const Project = () => {
 							</Link>
 						</div>
 					</div>
-					<div className={styles.project}>
-						<h2>SlayZombie</h2>
-						<p>
-							FPS rétro post-apocalyptique en 3D / sprites 2D
-							inspiré des classiques Doom (1 & 2). Le jeu est
-							jouable directement dans le navigateur ou via une
-							application de bureau Windows (Electron).
-						</p>
-						<p className={styles.techLabel}>Techno</p>
-						<ul className={styles.techList}>
-							<li>Node.js</li>
-							<li>React</li>
-							<li>Vite</li>
-						</ul>
-						<div className={styles.links}>
-							<Link
-								to="https://slayzombie.vivienp.fr/"
-								target="_blank"
-							>
-								{">"} Voir le projet
-							</Link>
-							<Link
-								to="https://github.com/Vivien-Parsis/SlayZombie"
-								target="_blank"
-							>
-								{">"} Voir le code source
-							</Link>
-						</div>
-					</div>
+
 				</div>
 			</div>
 		</div>
